@@ -6,7 +6,7 @@ struct Position{
     std::array<char, 64> board{};
 
     void setStartPosition();
-    void loadFEN(std::string_view fen);
+    bool loadFEN(std::string fen);
     void printPosition() const;
 
 };
