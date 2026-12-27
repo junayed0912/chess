@@ -70,6 +70,65 @@ bool Position::loadFEN(std::string fen) {
       blackKings != 1)
     return false;
 
+  // second field check
+  if (tokens[1] != "w" && tokens[1] != "b")
+    return false;
+
+  // third field check
+  if (tokens[2] != "-") {
+    if (tokens[2].empty() || tokens[2].size() > 4)
+      return false;
+    int minRank = 0;
+    for (char c : tokens[2]) {
+      int rank = -1;
+      switch (c) {
+      case 'K':
+        rank = 0;
+        break;
+      case 'Q':
+        rank = 1;
+        break;
+      case 'k':
+        rank = 2;
+        break;
+      case 'q':
+        rank = 3;
+        break;
+      default:
+        return false;
+      }
+      if (rank < minRank)
+        return false;
+      minRank = rank + 1;
+    }
+  }
+
+  // fourth field check
+  if (tokens[3] != "-") {
+    if (tokens[3].empty() || tokens[3].size() != 2 ||
+        (tokens[3][0] > 'h' || tokens[3][0] < 'a'))
+      return false;
+    if (tokens[1] == "w" && tokens[3][1] != '6')
+      return false;
+    else if (tokens[1] == "b" && tokens[3][1] != '3')
+      return false;
+  }
+  // fifth field halfmove
+  if (tokens[4].empty() || (tokens[4].size() > 1 && tokens[4][0] == '0'))
+    return false;
+  for (char c : tokens[4]) {
+    if (c < '0' || c > '9')
+      return false;
+  }
+
+  // sitxth field fullmove
+  if (tokens[5].empty() || tokens[5][0] == '0')
+    return false;
+  for (char c : tokens[5]) {
+    if (c < '0' || c > '9')
+      return false;
+  }
+
   return true;
 }
 
